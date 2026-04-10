@@ -1,21 +1,39 @@
 import java.util.ArrayList;
+import java.util.List;
 
-class PlayList {
-    String nome;
-    ArrayList<Musica> musicas = new ArrayList<>();
+public class PlayList {
+    private String nome;
+    private List<Musica> musicas;
 
-    void adicionarMusica(Musica musica) {
+    public PlayList(String nome) {
+        setNome(nome);
+        this.musicas = new ArrayList<>();
+    }
+
+    public String getNome() { return nome; }
+
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome da playlist não pode ser nulo ou vazio.");
+        }
+        this.nome = nome.trim();
+    }
+
+    public void adicionarMusica(Musica musica) {
+        if (musica == null) {
+            throw new IllegalArgumentException("Não é possível adicionar uma música nula.");
+        }
         this.musicas.add(musica);
     }
 
-    // Remove elemento baseado no indice da colecao apos validacao de limites
-    void removerMusica(int indice) {
-        if (indice >= 0 && indice < this.musicas.size()) {
-            this.musicas.remove(indice);
+    public void removerMusica(int indice) {
+        if (indice < 0 || indice >= this.musicas.size()) {
+            throw new IndexOutOfBoundsException("Índice inválido para remoção.");
         }
+        this.musicas.remove(indice);
     }
 
-    void listarMusicas() {
+    public void listarMusicas() {
         System.out.println("\n--- Playlist: " + this.nome + " ---");
         if (musicas.isEmpty()) System.out.println("Playlist vazia.");
         for (int i = 0; i < musicas.size(); i++) {
@@ -24,14 +42,13 @@ class PlayList {
         }
     }
 
-    // Calcula a somatoria da duracao de todos os itens da playlist
-    int getDuracaoTotal() {
+    public int getDuracaoTotal() {
         int total = 0;
-        for (Musica m : musicas) total += m.duracaoSegundos;
+        for (Musica m : musicas) total += m.getDuracaoSegundos();
         return total;
     }
 
-    int getQuantidadeMusicas() {
+    public int getQuantidadeMusicas() {
         return musicas.size();
     }
 }
