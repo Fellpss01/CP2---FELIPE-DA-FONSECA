@@ -1,10 +1,11 @@
+
 public class Musica {
     private String titulo;
     private String artista;
     private int duracaoSegundos;
     private String genero;
 
-    // Construtor Completo
+    // Construtor Parametrizado
     public Musica(String titulo, String artista, int duracaoSegundos, String genero) {
         setTitulo(titulo);
         setArtista(artista);
@@ -12,57 +13,41 @@ public class Musica {
         setGenero(genero);
     }
 
-    // Sobrecarga de construtor usando this()
-    public Musica(String titulo, String artista, int duracaoSegundos) {
-        this(titulo, artista, duracaoSegundos, "Pop"); // Define um gênero padrão
-    }
-
+    // Getters e Setters com Validações
     public String getTitulo() { return titulo; }
-
     public void setTitulo(String titulo) {
-        if (titulo == null || titulo.trim().isEmpty()) {
-            throw new IllegalArgumentException("O título não pode ser nulo ou vazio.");
+        if (titulo != null && !titulo.trim().isEmpty()) {
+            this.titulo = titulo.trim();
         }
-        this.titulo = titulo.trim();
     }
 
     public String getArtista() { return artista; }
-
     public void setArtista(String artista) {
-        if (artista == null || artista.trim().isEmpty()) {
-            throw new IllegalArgumentException("O artista não pode ser nulo ou vazio.");
+        if (artista != null && !artista.trim().isEmpty()) {
+            this.artista = artista.trim();
         }
-        this.artista = artista.trim();
     }
 
     public int getDuracaoSegundos() { return duracaoSegundos; }
-
     public void setDuracaoSegundos(int duracaoSegundos) {
-        if (duracaoSegundos <= 0 || duracaoSegundos >= 3600) {
-            throw new IllegalArgumentException("A duração deve ser maior que 0 e menor que 3600 segundos (1 hora).");
+        if (duracaoSegundos > 0 && duracaoSegundos < 3600) {
+            this.duracaoSegundos = duracaoSegundos;
         }
-        this.duracaoSegundos = duracaoSegundos;
     }
 
     public String getGenero() { return genero; }
-
     public void setGenero(String genero) {
-        if (genero == null || genero.trim().isEmpty()) {
-            throw new IllegalArgumentException("O gênero não pode ser nulo ou vazio.");
-        }
-
-        String g = genero.trim();
-        if (g.equalsIgnoreCase("Pop") || g.equalsIgnoreCase("Rock") ||
-                g.equalsIgnoreCase("Jazz") || g.equalsIgnoreCase("Eletrônica") ||
-                g.equalsIgnoreCase("Hip-Hop") || g.equalsIgnoreCase("Clássica")) {
-            this.genero = g;
-        } else {
-            throw new IllegalArgumentException("Gênero inválido.");
+        String[] validos = {"Pop", "Rock", "Jazz", "Eletrônica", "Hip-Hop", "Clássica"};
+        for (String v : validos) {
+            if (v.equalsIgnoreCase(genero)) {
+                this.genero = v; // Salva com a capitalização correta do array
+                return;
+            }
         }
     }
 
     public void exibir() {
-        System.out.printf("Titulo: %-20s | Artista: %-15s | Duracao: %s | Genero: %s%n",
+        System.out.printf("Título: %-20s | Artista: %-15s | Duração: %s | Gênero: %s%n",
                 this.titulo, this.artista, getDuracaoFormatada(), this.genero);
     }
 
@@ -73,10 +58,10 @@ public class Musica {
     }
 
     public boolean contemTitulo(String busca) {
-        return this.titulo.toLowerCase().contains(busca.toLowerCase());
+        return this.titulo != null && this.titulo.toLowerCase().contains(busca.toLowerCase());
     }
 
     public boolean contemArtista(String busca) {
-        return this.artista.toLowerCase().contains(busca.toLowerCase());
+        return this.artista != null && this.artista.toLowerCase().contains(busca.toLowerCase());
     }
 }

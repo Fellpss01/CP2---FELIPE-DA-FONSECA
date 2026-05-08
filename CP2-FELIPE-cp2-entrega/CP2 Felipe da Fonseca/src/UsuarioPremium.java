@@ -1,9 +1,9 @@
 import java.util.ArrayList;
-import java.util.List;
+
 
 public class UsuarioPremium extends Usuario {
     private String plano;
-    private List<Musica> musicasBaixadas;
+    private ArrayList<Musica> musicasBaixadas;
 
     public UsuarioPremium(String nome, String email, String plano) {
         super(nome, email);
@@ -11,29 +11,31 @@ public class UsuarioPremium extends Usuario {
         this.musicasBaixadas = new ArrayList<>();
     }
 
-    @Override
+    @Override // Refatoração Obrigatória 1
     public void reproduzirMusica(Musica musica) {
-        System.out.println("🎵 A reproduzir em ALTA QUALIDADE: " + musica.getTitulo());
+        System.out.println("🎵 Reproduzindo em ALTA QUALIDADE: " + musica.getTitulo());
         historicoReproducao.add(musica);
     }
 
     public void baixarMusica(Musica musica) {
         if (!musicasBaixadas.contains(musica)) {
             musicasBaixadas.add(musica);
-            System.out.println("⬇️ Música descarregada: " + musica.getTitulo());
+            System.out.println("⬇️ Música baixada: " + musica.getTitulo());
         } else {
-            System.out.println("ℹ️ A música já se encontra descarregada!");
+            System.out.println("ℹ️ Música já está baixada!");
         }
     }
 
     public void listarMusicasBaixadas() {
-        System.out.println("\n--- MÚSICAS DESCARREGADAS ---");
+        System.out.println("\n--- MÚSICAS BAIXADAS ---");
         if (musicasBaixadas.isEmpty()) {
-            System.out.println("Nenhuma música descarregada.");
+            System.out.println("Nenhuma música baixada.");
             return;
         }
         for (Musica m : musicasBaixadas) {
             m.exibir();
         }
     }
+
+    public String getPlano() { return plano; }
 }
